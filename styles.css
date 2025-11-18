@@ -1,0 +1,254 @@
+:root {
+  --bg: #eef2f7;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.7);
+  --stroke: rgba(10, 22, 47, .08);
+  --ink: #0b1324;
+  --muted: #51607d;
+  --accent: #0b64ff;
+  --row-h: 92px;   /* taller rows to fit thumbs */
+  --thumb: 112px;  /* thumbnail width */
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(16, 42, 112, .08), 0 1px 0 rgba(16, 42, 112, .06) inset;
+}
+
+html, body {
+  margin: 0;
+  background: linear-gradient(180deg, #f7faff 0%, #eef2f7 100%);
+  color: var(--ink);
+  font: 14px/1.45 ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Top bar */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(150%) blur(10px);
+  background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+  border-bottom: 1px solid var(--stroke);
+}
+
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .2px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+}
+
+.pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: rgba(10, 22, 47, .12);
+  transition: .2s;
+  border: 1px solid var(--stroke);
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+  transition: .2s;
+}
+
+input:checked + .slider {
+  background: linear-gradient(180deg, #6aa4ff, #0b64ff);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Layout */
+.wrap {
+  max-width: 1280px;
+  margin: 18px auto;
+  padding: 0 18px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.col {
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.col-header {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr .8fr;
+  align-items: center;
+  padding: 14px 16px;
+  height: 72px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.65));
+  border-bottom: 1px solid var(--stroke);
+}
+
+.ch-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.k {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.v {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+/* Rows with thumbnails */
+.rows {
+  display: grid;
+  grid-auto-rows: var(--row-h);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px var(--thumb) 1fr 120px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.sno {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.thumbWrap {
+  width: var(--thumb);
+  height: calc(var(--row-h) - 22px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, #fff, #f3f6fb);
+  box-shadow: 0 2px 8px rgba(16, 42, 112, .06);
+}
+
+.thumbWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.titleCell {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 8px;
+}
+
+.views {
+  justify-self: end;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  background: rgba(255, 255, 255, .6);
+}
+
+.foot {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(8px);
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
